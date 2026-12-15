@@ -11,7 +11,7 @@ function [x, fs] = ler_resposta_impulso(arquivo, idioma)
 %          o MAT-file diretamente (formato gravado por ita_write_ita), sem
 %          precisar do ITA-Toolbox.
 
-% Copyright (C) 2026 Rodrigo Scoczynski Ribeiro, Gioia Fusaro, Virginia Tardini
+% Copyright (C) 2026 Rodrigo Scoczynski Ribeiro, Giulia Fratoni, Virginia Tardini
 % SPDX-License-Identifier: GPL-3.0-only
 %
 % This file is part of "STI – IEC 60268-16:2020 for MATLAB".
