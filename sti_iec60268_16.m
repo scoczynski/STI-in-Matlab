@@ -83,7 +83,7 @@ function [STI, R] = sti_iec60268_16(entrada, Ls, Ln, varargin)
 %
 %   Ver também: STI_App, ler_resposta_impulso, validacao_sti_iec60268_16
 
-% Copyright (C) 2026 Rodrigo Scoczynski Ribeiro, Gioia Fusaro, Virginia Tardini
+% Copyright (C) 2026 Rodrigo Scoczynski Ribeiro, Giulia Fratoni, Virginia Tardini
 % SPDX-License-Identifier: GPL-3.0-only
 %
 % This file is part of "STI – IEC 60268-16:2020 for MATLAB".
