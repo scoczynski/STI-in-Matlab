@@ -2,7 +2,7 @@
 
 # STI – IEC 60268-16:2020 for MATLAB
 
-A MATLAB application and function library that calculate the **Speech Transmission Index (Full STI)** from a measured **impulse response** (indirect method). It follows **IEC 60268-16:2020**. Measured octave-band levels of **signal + noise** and **background noise** are added by post-processing, as the standard prescribes.
+A MATLAB application and function library that calculates the **Speech Transmission Index (Full STI)** from a measured **impulse response** (indirect method). It follows **IEC 60268-16:2020**. Measured octave-band levels of **signal + noise** and **background noise** are added by post-processing, as the standard prescribes.
 
 - Graphical interface in **Portuguese or English**
 - **No toolboxes required**
@@ -36,7 +36,7 @@ A MATLAB application and function library that calculate the **Speech Transmissi
 
 - **MATLAB R2020a or newer.** It has been tested on R2025b.
 - **No toolbox is needed.** The octave filters are designed in the code itself.
-- **ITA-Toolbox (optional).** If it is on the path, `.ita` files are read with `ita_read`. Otherwise they are read directly as MAT-files.
+- **ITA-Toolbox (optional).** If it is on the path, `.ita` files are read with `ita_read`. Otherwise, they are read directly as MAT-files.
 - **Sampling rate of at least 44.1 kHz recommended.** The 8 kHz octave band reaches 11.3 kHz, so the sampling rate must be above 22.6 kHz.
 
 ## Installation
@@ -59,14 +59,14 @@ STI_App([], 'en')           % opens in English
 STI_App('room.ita', 'en')   % opens with an impulse response already loaded
 ```
 
-1. **Load IR…** accepts `.ita`, `.wav` and `.flac`. Choose the channel if the file has more than one.
-2. **Analysis window.** The default is 0 to 3 s. The plot shows the window and the direct sound.
-3. **Measured octave-band levels** (125 Hz to 8 kHz, Leq, dB SPL) go in two columns: **Signal + noise** and **Background noise**. You can type them, paste them from Excel (decimal commas accepted) or import a `.xlsx`, `.csv` or `.txt` file. If the table is left empty, the STI of the impulse response alone is calculated, with no noise and no auditory effects (A.4.1).
+1. **Load IR…** accepts `.ita`, `.wav,` and `.flac`. Choose the channel if the file has more than one.
+2. **Analysis window.** The default is 0-3 s. The plot shows the window and the direct sound.
+3. **Measured octave-band levels** (125 Hz to 8 kHz, Leq, dB SPL) go in two columns: **Signal + noise** and **Background noise**. You can type them, paste them from Excel (decimal commas accepted), or import a `.xlsx`, `.csv`, or `.txt` file. If the table is left empty, the STI of the impulse response alone is calculated, with no noise and no auditory effects (A.4.1).
 4. **Calculate STI.**
 
 **Results.** The app shows:
 - the STI and its qualification band (Annex F)
-- the MTF of every band, as plot and as table
+- the MTF of every band, as a plot and as a table
 - the MTI per band
 - a table per band, and the 14 × 7 MTF matrix
 - the list of standard checks
@@ -80,7 +80,7 @@ STI_App('room.ita', 'en')   % opens with an impulse response already loaded
 
 ### Import file format for levels
 
-Seven rows (125 Hz to 8 kHz) by two columns, signal + noise then background noise. A first column with the band frequencies is optional.
+Seven rows (125 Hz to 8 kHz) by two columns: signal + noise, then background noise. A first column with the band frequencies is optional.
 
 ```text
 125	60.0	45.0
@@ -138,7 +138,7 @@ With `'verbose'` set to true (the default), the function prints a table per band
 | `'compensarRuidoRI'` | `false` | Removes the measurement noise contained in the impulse response from the MTF (Annex M, step 4). |
 | `'filtragem'` | `'reversa'` | `'reversa'` is the backward filtering the standard requires (A.3.2.2). `'fasezero'` is a non-normative alternative. |
 | `'ordemFiltro'` | `8` | Order of the Butterworth prototype |
-| `'correcaoMaxima'` | `Inf` | Non-normative cap on the noise correction (dB). With a finite value the STI becomes an upper bound. |
+| `'correcaoMaxima'` | `Inf` | Non-normative cap on the noise correction (dB). With a finite value, the STI becomes an upper bound. |
 | `'grafico'` | `false` | Plots the MTF and the MTI |
 | `'verbose'` | `true` | Prints the table and the checks |
 | `'idioma'` | `'pt'` | `'pt'` or `'en'`: language of the checks, errors, printout and plot |
@@ -180,7 +180,7 @@ medicoes = {'P1.ita', SN1, N1;
 | A.2.1, A.2.2 | $SNR_{eff} = 10\lg\left(m/(1-m)\right)$ clipped to ±15 dB, $TI = (SNR_{eff}+15)/30$, MTI as the mean over the 14 $f_m$, and $STI = \sum \alpha_k MTI_k - \sum \beta_k \sqrt{MTI_k\, MTI_{k+1}}$ with the male weights of Table A.1 |
 | Annex F | Qualification bands U, J, I, H, G, F, E, D, C, B, A, A+ |
 
-**Why the window starts at t = 0.** With backward filtering, the band-filtered energy of the direct sound appears *before* the direct sound. The impulse response is therefore analysed as acquired, from t = 0. The app checks that at least about 60 ms precede the direct sound, the time in which the 125 Hz filter response accumulates 99 % of its energy. If the window starts at the direct sound instead, band energy is lost and the STI is underestimated.
+**Why the window starts at t = 0.** With backward filtering, the band-filtered energy of the direct sound appears *before* the direct sound. The impulse response is therefore analyzed as acquired, from t = 0. The app checks that at least about 60 ms precede the direct sound, the time in which the 125 Hz filter response accumulates 99 % of its energy. If the window starts at the direct sound instead, band energy is lost and the STI is underestimated.
 
 ## Validation
 
@@ -194,7 +194,7 @@ Run `validacao_sti_iec60268_16`. With the default backward filtering, all tests 
 | Energetic noise subtraction | Error 2e-14 dB. Bands with S+N ≤ N are flagged correctly. |
 | Comparison with `ita_speech_transmission_index` (optional; needs the ITA-Toolbox and a local measurement) | Difference of 0.0014 on a measured classroom impulse response. The ITA filters have 32.6 dB adjacent-band attenuation and are zero-phase. |
 
-Test 3 compares the filters with `butter` and `sosfilt` only when the Signal Processing Toolbox is installed, and skips that comparison otherwise. Test 5 runs only when the ITA-Toolbox and the local measurement file are found. The application itself needs neither.
+Test 3 compares the filters using `butter` and `sosfilt` only when the Signal Processing Toolbox is installed; otherwise, it skips that comparison. Test 5 runs only when the ITA-Toolbox and the local measurement file are found. The application itself needs neither.
 
 ## What the user must still check
 
@@ -219,25 +219,25 @@ Test 3 compares the filters with `butter` and `sosfilt` only when the Signal Pro
 | `calculo_STI_IEC60268_16.m` | Script for one or many measurement points |
 | `validacao_sti_iec60268_16.m` | Validation tests (Table M.2, C.3.3, filters, noise subtraction) |
 
-The code identifiers and comments are in Portuguese. The interface, the checks and the error messages are available in both languages.
+The code identifiers and comments are in Portuguese. The interface, the checks, and the error messages are available in both languages.
 
-The screenshots in `docs/` were made with a synthetic impulse response (T = 0.9 s) and illustrative levels, not with real measurement data.
+The screenshots in `docs/` were generated using a synthetic impulse response (T = 0.9 s) and illustrative levels, not from real measurement data.
 
 ## Authors
 
 - Rodrigo Scoczynski Ribeiro
-- Gioia Fusaro
+- Giulia Fratoni
 - Virginia Tardini
 
 ## How to cite
 
 If you use this software in academic work, please cite it as:
 
-> Ribeiro, R. S., Fusaro, G., & Tardini, V. (2026). *STI – IEC 60268-16:2020 for MATLAB* [Computer software]. https://github.com/&lt;user&gt;/&lt;repository&gt;
+> Ribeiro, R. S., Fratoni, G., & Tardini, V. (2026). *STI – IEC 60268-16:2020 for MATLAB* [Computer software]. https://github.com/&lt;user&gt;/&lt;repository&gt;
 
 ## License
 
-Copyright (C) 2026 Rodrigo Scoczynski Ribeiro, Gioia Fusaro, Virginia Tardini
+Copyright (C) 2026 Rodrigo Scoczynski Ribeiro, Giulia Fratoni, Virginia Tardini
 
 This program is free software, distributed under the terms of the **GNU General Public License, version 3 (GPL-3.0)**. It comes WITHOUT ANY WARRANTY. See [LICENSE](LICENSE) for the full text.
 
