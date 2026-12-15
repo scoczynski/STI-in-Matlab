@@ -12,7 +12,7 @@
 % Teste 5 – Comparação com ita_speech_transmission_index (opcional: se o
 %           ITA-Toolbox e um arquivo .ita estiverem disponíveis).
 
-% Copyright (C) 2026 Rodrigo Scoczynski Ribeiro, Gioia Fusaro, Virginia Tardini
+% Copyright (C) 2026 Rodrigo Scoczynski Ribeiro, Giulia Fratoni, Virginia Tardini
 % SPDX-License-Identifier: GPL-3.0-only
 %
 % This file is part of "STI – IEC 60268-16:2020 for MATLAB".
