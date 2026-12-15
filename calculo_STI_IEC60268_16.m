@@ -12,7 +12,7 @@
 % O sinal é obtido por subtração energética, Is = I(S+N) - In (A.2.3), e o
 % STI é calculado conforme a IEC 60268-16:2020 (ver sti_iec60268_16.m).
 
-% Copyright (C) 2026 Rodrigo Scoczynski Ribeiro, Gioia Fusaro, Virginia Tardini
+% Copyright (C) 2026 Rodrigo Scoczynski Ribeiro, Giulia Fratoni, Virginia Tardini
 % SPDX-License-Identifier: GPL-3.0-only
 %
 % This file is part of "STI – IEC 60268-16:2020 for MATLAB".
